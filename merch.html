@@ -7,7 +7,10 @@
   <meta name="description" content="Shop The Skate Guys merch — T-shirts, hoodies, bucket hats, keychains and more from Trinidad & Tobago's leading rollerskate community.">
   <meta property="og:title" content="TSG Merch Drop — The Skate Guys">
   <meta property="og:description" content="Wear the community. New drops from T&T's leading rollerskate brand.">
-  <meta property="og:image" content="https://the-skate-guys-site.vercel.app/logo.png">
+  <meta property="og:image" content="https://the-skate-guys-site.vercel.app/assets/og/tsg-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://the-skate-guys-site.vercel.app/merch">
   <title>TSG Merch Drop — The Skate Guys</title>
 
@@ -187,6 +190,19 @@
       max-width: 1200px;
       margin: 0 auto;
     }
+
+
+    /* Coming-soon strip (no placeholder photos) */
+    .soon-strip{margin:34px 0 8px;padding:24px;border:1px dashed rgba(255,255,255,.18);border-radius:18px;background:rgba(255,255,255,.03);display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:24px;align-items:center}
+    .soon-kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}
+    .soon-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:40px;line-height:1;margin:6px 0 8px}
+    .soon-head p{color:#a5a5b8;font-size:14px;line-height:1.6}
+    .soon-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0}
+    .soon-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(5,5,8,.5)}
+    .soon-list b{display:block;font-size:14px}.soon-list small{color:#a5a5b8;font-size:12px}
+    .soon-list .pcard-btn{flex:none}
+    @media (max-width:900px){.soon-strip{grid-template-columns:1fr}}
+    @media (max-width:600px){.soon-list{grid-template-columns:1fr}}
 
     /* Product photos and details have separate, consistent areas. */
     .bento {
@@ -753,7 +769,7 @@
           <button class="filter-pill" data-filter="headwear">Headwear</button>
           <button class="filter-pill" data-filter="accessory">Accessories</button>
         </div>
-        <span class="filter-count" id="filterCount">10 items</span>
+        <span class="filter-count" id="filterCount">5 items</span>
       </div>
 
     </div>
@@ -781,23 +797,6 @@
           </div>
         </div>
 
-        <!-- 2. Bucket Hat — standard (4 cols × 2 rows) -->
-        <div class="pcard p-std" data-cat="headwear">
-          <span class="pcard-tag pt-soon">Coming Soon</span>
-          <div class="pcard-img photo-pending" role="img" aria-label="TSG Community Bucket Hat product photo coming soon"><span>PRODUCT PHOTO<br>COMING SOON</span></div>
-          <div class="pcard-overlay">
-            <div class="pcard-cat">Headwear / All-Black</div>
-            <div class="pcard-name">TSG Community Bucket Hat</div>
-            <div class="pcard-desc">Low-key shade with the neon TSG mark for sessions, pop-ups, and roadwear.</div>
-            <div class="pcard-footer">
-              <div>
-                <div class="pcard-price">$85</div>
-                <span class="pcard-price-sub">TTD · One size</span>
-              </div>
-              <button class="pcard-btn" onclick="enquire('TSG Community Bucket Hat')">Ask TSG</button>
-            </div>
-          </div>
-        </div>
 
         <!-- 3. Hoodie Solid SK8 — standard (3 cols × 1 row, wide) -->
         <div class="pcard p-wide" data-cat="hoodie">
@@ -817,22 +816,6 @@
           </div>
         </div>
 
-        <!-- 4. Keychain — small -->
-        <div class="pcard p-sm" data-cat="accessory">
-          <span class="pcard-tag pt-soon">Coming Soon</span>
-          <div class="pcard-img photo-pending" role="img" aria-label="TSG Community Keychain product photo coming soon"><span>PRODUCT PHOTO<br>COMING SOON</span></div>
-          <div class="pcard-overlay">
-            <div class="pcard-cat">Accessory / Daily Carry</div>
-            <div class="pcard-name">TSG Community Keychain</div>
-            <div class="pcard-footer">
-              <div>
-                <div class="pcard-price">$25</div>
-                <span class="pcard-price-sub">TTD</span>
-              </div>
-              <button class="pcard-btn" onclick="enquire('TSG Community Keychain')">Ask TSG</button>
-            </div>
-          </div>
-        </div>
 
         <!-- 5. Hoodie Therapy — half -->
         <div class="pcard p-half" data-cat="hoodie">
@@ -852,23 +835,6 @@
           </div>
         </div>
 
-        <!-- 6. Proud Skate Mom — half -->
-        <div class="pcard p-half" data-cat="tshirt">
-          <span class="pcard-tag pt-soon">Coming Soon</span>
-          <div class="pcard-img photo-pending" role="img" aria-label="Skate Mom Tee product photo coming soon"><span>PRODUCT PHOTO<br>COMING SOON</span></div>
-          <div class="pcard-overlay">
-            <div class="pcard-cat">T-Shirt / Family Crew</div>
-            <div class="pcard-name">Skate Mom Tee</div>
-            <div class="pcard-desc">For the parents and supporters holding down every practice and event.</div>
-            <div class="pcard-footer">
-              <div>
-                <div class="pcard-price">$160</div>
-                <span class="pcard-price-sub">TTD</span>
-              </div>
-              <button class="pcard-btn" onclick="enquire('Skate Mom Tee')">Ask TSG</button>
-            </div>
-          </div>
-        </div>
 
         <!-- 7. Hoodie F8 — third -->
         <div class="pcard p-third" data-cat="hoodie">
@@ -900,36 +866,19 @@
           </div>
         </div>
 
-        <!-- 9. Christmas Tee — third -->
-        <div class="pcard p-third" data-cat="tshirt">
-          <span class="pcard-tag pt-soon">Coming Soon</span>
-          <div class="pcard-img photo-pending" role="img" aria-label="Holiday Roll Tee product photo coming soon"><span>PRODUCT PHOTO<br>COMING SOON</span></div>
-          <div class="pcard-overlay">
-            <div class="pcard-cat">T-Shirt / Seasonal</div>
-            <div class="pcard-name">Holiday Roll Tee</div>
-            <div class="pcard-desc">A seasonal skate tee for festive sessions and community meetups.</div>
-            <div class="pcard-footer">
-              <div><div class="pcard-price">$160</div><span class="pcard-price-sub">TTD</span></div>
-              <button class="pcard-btn" onclick="enquire('Holiday Roll Tee')">Ask TSG</button>
-            </div>
-          </div>
-        </div>
 
-        <!-- 10. Socks — half -->
-        <div class="pcard p-half" data-cat="accessory">
-          <span class="pcard-tag pt-soon">Coming Soon</span>
-          <div class="pcard-img photo-pending" role="img" aria-label="Community Crew Socks product photo coming soon"><span>PRODUCT PHOTO<br>COMING SOON</span></div>
-          <div class="pcard-overlay">
-            <div class="pcard-cat">Accessory / Coming Soon</div>
-            <div class="pcard-name">Community Crew Socks</div>
-            <div class="pcard-desc">Branded crew socks for rink fits. Register interest via WhatsApp.</div>
-            <div class="pcard-footer">
-              <div><div class="pcard-price">$35</div><span class="pcard-price-sub">TTD</span></div>
-              <button class="pcard-btn" onclick="enquire('Community Crew Socks')">Ask TSG</button>
-            </div>
-          </div>
-        </div>
 
+      </div>
+
+      <!-- Coming soon: listed without placeholder photos until the products are ready -->
+      <div class="soon-strip" aria-labelledby="soonTitle">
+        <div class="soon-head"><span class="soon-kicker">Next in the drop</span><h3 id="soonTitle">Coming soon</h3><p>Want one? Tap Ask TSG and we'll message you as soon as it's ready.</p></div>
+        <ul class="soon-list">
+          <li><span><b>TSG Community Bucket Hat</b><small>TT$85 · One size</small></span><button class="pcard-btn" onclick="enquire('TSG Community Bucket Hat')">Ask TSG</button></li>
+          <li><span><b>Skate Mom Tee</b><small>TT$160</small></span><button class="pcard-btn" onclick="enquire('Skate Mom Tee')">Ask TSG</button></li>
+          <li><span><b>Community Crew Socks</b><small>TT$35</small></span><button class="pcard-btn" onclick="enquire('Community Crew Socks')">Ask TSG</button></li>
+          <li><span><b>TSG Community Keychain</b><small>TT$25</small></span><button class="pcard-btn" onclick="enquire('TSG Community Keychain')">Ask TSG</button></li>
+        </ul>
       </div>
 
       <!-- Info strip -->

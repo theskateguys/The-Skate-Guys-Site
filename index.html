@@ -10,7 +10,10 @@
   <meta property="og:description" content="Beginner-friendly skating classes for kids, adults and groups. Rentals included. Book your class today.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-skate-guys-site.vercel.app/">
-  <meta property="og:image" content="https://the-skate-guys-site.vercel.app/logo.png">
+  <meta property="og:image" content="https://the-skate-guys-site.vercel.app/assets/og/tsg-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://the-skate-guys-site.vercel.app/">
   <link rel="icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,6 +174,24 @@
     @keyframes photo-shine{0%{opacity:0;transform:translate3d(-95%,0,0) rotate(8deg)}22%{opacity:.75}100%{opacity:0;transform:translate3d(95%,0,0) rotate(8deg)}}
     @media(max-width:960px){.nav-links{display:none}.menu-button{display:block}.hero-grid,.booking-layout,.trust-layout{grid-template-columns:1fr}.hero-photo,.hero-photo picture,.hero-photo img{min-height:330px}.paths{grid-template-columns:repeat(2,1fr)}.trust-items{grid-template-columns:repeat(2,1fr);padding:17px 0}.updates,.coach-grid,.reviews{grid-template-columns:1fr 1fr}.hire-card{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.sticky-book{display:block}}
     @media(max-width:620px){:root{--wrap:min(100% - 28px,1140px)}.nav{min-height:66px}.brand{font-size:22px}.brand img{width:34px;height:34px}.nav-actions .btn{display:none}.hero{padding:45px 0 30px}.entry-gate{padding-block:22px}.entry-inner{gap:12px;min-height:calc(100dvh - 44px);transform:translateY(8px)}.entry-logo{width:min(58vw,230px);height:min(58vw,230px)}.entry-title{font-size:64px}.entry-copy{font-size:13px;max-width:330px}.intro-logo-sweep{top:36vh;width:260px;height:260px}.hero-badges{gap:8px;margin-bottom:12px}h1{font-size:clamp(56px,17vw,78px)}.hero-actions .btn{width:100%}.hero-actions .btn-secondary{display:none}.hero-photo,.hero-photo picture,.hero-photo img{min-height:290px;border-radius:18px}.hero-intro .hero-photo{clip-path:inset(0 0 0 100% round 18px)}.trust-items{gap:14px}.trust-item{font-size:10px}.paths,.proof-grid,.coach-grid,.reviews{grid-template-columns:1fr}.path-card{min-height:225px}.section-head h2{font-size:48px}section{padding:54px 0}.hire-card{padding:28px 22px}.footer-grid{grid-template-columns:1fr}.footer-bottom{padding-bottom:64px}.trust-media{grid-template-columns:1fr}.trust-media img{height:230px}.reassurance{display:grid;gap:6px}}
+    /* Hero video: plays the wobble-to-win clip; the photo shows only if video can't play. */
+    .hero-photo .hero-video{display:block;width:100%;height:100%;min-height:410px;object-fit:cover;object-position:center 40%;background:#11131d}
+    .hero-photo .hero-fallback{display:none}
+    .no-video .hero-photo .hero-video{display:none}.no-video .hero-photo .hero-fallback{display:block}
+    @media(max-width:960px){.hero-photo .hero-video{min-height:330px}}
+    @media(max-width:620px){.hero-photo .hero-video{min-height:360px}}
+    /* Event cards from assets/events/events-data.js */
+    .event-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+    .event-item{display:flex;flex-direction:column;padding:14px;border:1px solid rgba(255,45,107,.28);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,45,107,.12),rgba(0,245,255,.04))}
+    .event-item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:12px;border:1px solid var(--line);background:var(--panel2);margin-bottom:16px}
+    .event-item .event-body{display:flex;flex-direction:column;flex:1;padding:0 6px 6px}
+    .event-item h3{font:clamp(30px,3vw,38px)/1 var(--display);margin-bottom:10px}
+    .event-when{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .event-when .tag.live{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 0 16px rgba(255,45,107,.45)}
+    .event-facts{display:grid;gap:6px;margin-bottom:10px;font-size:14px;color:#dedee8}.event-facts b{color:var(--gold);font-weight:800}
+    .event-item p{font-size:14px;color:var(--muted);line-height:1.6}
+    .event-item .btn{margin-top:auto;width:100%;white-space:normal;text-align:center}
+    .event-item p+.btn{margin-top:16px}
     /* Keep class and event updates readable in phone and in-app browsers. */
     @media(max-width:767px){
       #events .updates{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -220,12 +241,13 @@
           <div class="hero-actions"><a class="btn btn-primary" href="book.html">Book a Class</a><a class="btn btn-secondary" href="#events">See Upcoming Events</a></div>
           <div class="reassurance" aria-label="Class reassurance"><span>Rentals included</span><span>Trinidad &amp; Tobago</span><span>Booking required</span></div>
         </div>
-        <div class="hero-photo reveal" aria-label="The Skate Guys community photo">
-          <picture>
+        <div class="hero-photo reveal" aria-label="A first-time skater goes from wobbling to rolling on her own with a TSG coach">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero/wobble-to-win-poster.webp" aria-hidden="true"><source src="assets/hero/wobble-to-win.mp4" type="video/mp4"></video>
+          <picture class="hero-fallback">
             <source type="image/webp" srcset="assets/hero/canoe-bay-team-768.webp 768w, assets/hero/canoe-bay-team-1200.webp 1200w, assets/hero/canoe-bay-team-1536.webp 1536w" sizes="(max-width:620px) calc(100vw - 28px), (max-width:960px) calc(100vw - 32px), (max-width:1172px) 43vw, 497px">
             <img src="assets/hero/canoe-bay-team-1200.webp" srcset="assets/hero/canoe-bay-team-768.webp 768w, assets/hero/canoe-bay-team-1200.webp 1200w, assets/hero/canoe-bay-team-1536.webp 1536w" sizes="(max-width:620px) calc(100vw - 28px), (max-width:960px) calc(100vw - 32px), (max-width:1172px) 43vw, 497px" alt="The Skate Guys community gathered at Canoe Bay" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
           </picture>
-          <div class="hero-sticker"><strong>START HERE</strong>Choose your class, send your request, then we confirm your slot.</div>
+          <div class="hero-sticker"><strong>FIRST CLASS</strong>From wobbling to rolling on her own, the same day.</div>
         </div>
       </div>
     </section>
@@ -268,7 +290,8 @@
     </section>
     <section id="events">
       <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">Current moves</div><h2>WHAT IS LIVE<br>RIGHT NOW.</h2><p>Only current information belongs here. Past events and expired offers stay off the homepage.</p></div>
+        <div class="section-head reveal"><div class="kicker">Current moves</div><h2>WHAT IS LIVE<br>RIGHT NOW.</h2><p>Where TSG is rolling next. Pull up, bring a friend, and come skate with us.</p></div>
+        <div class="event-list" id="eventList"></div>
         <div class="grid updates">
           <article class="update-card reveal" id="latestUpdate" aria-live="polite"><div class="update-meta"><span class="tag">Class Booking</span><span>By appointment</span></div><h3>Request your next skate session</h3><p>TT$80 per person for 75 minutes, skate rental included. Send your details and TSG will check availability for an agreed location in Trinidad or Tobago.</p><div class="hero-actions"><a class="btn btn-primary" href="book.html">Book a Class</a></div></article>
           <article class="event-card reveal" id="eventStatus"><div class="update-meta"><span class="tag pink">Events</span><span>Community updates</span></div><h3>Next session loading.</h3><p>No public event is listed right now. View the TSG WhatsApp group for skate session and event updates.</p><a class="btn btn-pink" href="https://chat.whatsapp.com/KO19GyeuQfi3K1FEJ5GKLi" target="_blank" rel="noopener">View Group Invite</a></article>
@@ -321,6 +344,7 @@
   <div class="sticky-book" id="stickyBook" hidden><a class="btn btn-primary" href="book.html">Book a Class</a></div>
   </div>
   <script src="assets/updates-data.js"></script>
+  <script src="assets/events/events-data.js"></script>
   <script>
     const html = document.documentElement;
     const introStorageKey = 'tsgIntroEnteredAt';
@@ -391,6 +415,50 @@
     } else if (stickyBook) {
       stickyBook.hidden = false;
     }
+    // Hero video: hold still for reduced motion; fall back to the photo if it can't play.
+    const heroVideo = document.querySelector('.hero-video');
+    if (heroVideo) {
+      if (reduceMotion) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+      heroVideo.addEventListener('error', () => html.classList.add('no-video'), true);
+      heroVideo.querySelector('source')?.addEventListener('error', () => html.classList.add('no-video'));
+    }
+
+    // Events: show upcoming ones from events-data.js, hide each after it ends.
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const tzDay = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Port_of_Spain' }).format(d);
+    const now = new Date();
+    const activeEvents = (Array.isArray(window.TSG_EVENTS) ? window.TSG_EVENTS : [])
+      .filter(ev => new Date(ev.end) > now)
+      .sort((a, b) => new Date(a.start) - new Date(b.start));
+    const eventList = document.getElementById('eventList');
+    const eventStatus = document.getElementById('eventStatus');
+    if (eventList && activeEvents.length) {
+      const today = tzDay(now);
+      const tomorrow = tzDay(new Date(now.getTime() + 864e5));
+      eventList.innerHTML = activeEvents.map(ev => {
+        const start = new Date(ev.start);
+        const day = tzDay(start);
+        const live = start <= now;
+        const badge = live ? 'Happening now' : day === today ? 'Today' : day === tomorrow ? 'Tomorrow' : 'Coming up';
+        const dateText = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Port_of_Spain', weekday: 'long', day: 'numeric', month: 'long' }).format(start);
+        const ext = /^https?:/.test(ev.href || '') ? ' target="_blank" rel="noopener"' : '';
+        return `<article class="event-item reveal is-visible">
+          <img src="${esc(ev.image)}" alt="${esc(ev.imageAlt)}" loading="lazy" decoding="async" width="540" height="675">
+          <div class="event-body">
+            <div class="event-when"><span class="tag pink${badge === 'Today' || live ? ' live' : ''}">${badge}</span><span>${esc(dateText)} · ${esc(ev.timeLabel)}</span></div>
+            <h3>${esc(ev.title)}</h3>
+            <div class="event-facts"><span><b>Where:</b> ${esc(ev.place)}</span><span><b>Cost:</b> ${esc(ev.price)}</span></div>
+            <p>${esc(ev.note)}</p>
+            <a class="btn btn-pink" href="${esc(ev.href)}"${ext}>${esc(ev.ctaLabel)}</a>
+          </div>
+        </article>`;
+      }).join('');
+      if (eventStatus) {
+        eventStatus.querySelector('h3').textContent = 'Never miss a session.';
+        eventStatus.querySelector('p').textContent = 'Join the TSG WhatsApp group for new sessions, pop-ups and event updates as soon as they drop.';
+      }
+    }
+
     const updates = Array.isArray(window.TSG_UPDATES) ? window.TSG_UPDATES : [];
     const latestUpdate = updates.find(update => update.href === 'book.html') || updates[0];
     if (latestUpdate) {

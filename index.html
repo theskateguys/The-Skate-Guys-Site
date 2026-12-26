@@ -194,6 +194,17 @@
     .event-item p+.btn{margin-top:16px}
     .event-flyer{display:block;margin-bottom:16px;border-radius:12px;overflow:hidden}.event-flyer img{margin:0;aspect-ratio:4/5;object-position:center;transition:transform .3s ease}.event-flyer:hover img{transform:scale(1.02)}
     .event-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:12px;font-size:13px;font-weight:700}.event-links a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    .packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+    .pkg{position:relative;display:flex;flex-direction:column;padding:28px 24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+    .pkg h3{font:clamp(28px,2.6vw,34px)/1 var(--display);margin-bottom:14px}
+    .pkg-price{font:clamp(44px,4.4vw,58px)/1 var(--display);letter-spacing:.5px}.pkg-cyan .pkg-price{color:var(--cyan)}.pkg-pink .pkg-price{color:var(--pink)}.pkg-gold .pkg-price{color:var(--gold)}
+    .pkg-pink{border-color:rgba(255,45,107,.45);background:linear-gradient(160deg,rgba(255,45,107,.12),rgba(255,255,255,.02))}
+    .pkg-sub{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 18px}
+    .pkg ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;font-size:14px;color:#dedee8}.pkg li{padding-left:22px;position:relative}.pkg li:before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.5}
+    .pkg .btn{margin-top:auto;width:100%;text-align:center}
+    .pkg-badge{position:absolute;top:-12px;right:18px;padding:6px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .pkg-note{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+    @media(max-width:900px){.packages{grid-template-columns:1fr}}
     /* Keep class and event updates readable in phone and in-app browsers. */
     @media(max-width:767px){
       #events .updates{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -328,6 +339,8 @@
     <section id="hire">
       <div class="wrap">
         <div class="hire-card reveal"><div><div class="kicker">Schools &middot; camps &middot; birthdays &middot; corporate days</div><h2>BRING TSG<br>TO YOUR EVENT.</h2><p>Need a roller-skating experience for a school, birthday, camp, company team day or community event? Send the date, location and group size so we can discuss the right setup.</p></div><a class="btn btn-secondary" href="https://wa.me/18682766878?text=Hi%20TSG%2C%20I%20want%20to%20enquire%20about%20bringing%20TSG%20to%20an%20event.%0A%0AName%3A%0AType%20of%20event%3A%0ALocation%3A%0APreferred%20date%3A%0AEstimated%20number%20of%20skaters%3A" target="_blank" rel="noopener">Bring TSG to My Event</a></div>
+        <div class="packages" aria-label="Event packages"><article class="pkg pkg-pink reveal"><span class="pkg-badge">Kids favourite</span><h3>Birthday Roll Party</h3><div class="pkg-price">TT$1,200</div><div class="pkg-sub">For up to 10 kids</div><ul><li>2 hours with 2 TSG coaches</li><li>Rental skates and helmets included</li><li>A birthday-skater moment</li><li>Extra kids TT$60 each (16 max)</li></ul><a class="btn btn-secondary" href="https://wa.me/18682766878?text=Hi%20TSG%2C%20I%27d%20like%20to%20book%20a%20Birthday%20Roll%20Party.%0A%0AName%3A%0ADate%3A%0ALocation%3A%0ANumber%20of%20kids%3A%0AAges%3A" target="_blank" rel="noopener">Book a Party</a></article><article class="pkg pkg-cyan reveal"><h3>School / Camp Session</h3><div class="pkg-price">TT$1,200</div><div class="pkg-sub">For up to 20 kids</div><ul><li>75 minutes with 3 TSG coaches</li><li>Rental skates included</li><li>Extra kids TT$50 each, up to 24</li><li>Bigger groups skate in shifts</li></ul><a class="btn btn-secondary" href="https://wa.me/18682766878?text=Hi%20TSG%2C%20I%27d%20like%20to%20book%20a%20School%20%2F%20Camp%20Session.%0A%0ASchool%20or%20camp%3A%0ADate%3A%0ALocation%3A%0ANumber%20of%20kids%3A%0AAges%3A" target="_blank" rel="noopener">Book a Session</a></article><article class="pkg pkg-gold reveal"><h3>Corporate / Community Day</h3><div class="pkg-price">From TT$2,500</div><div class="pkg-sub">Half-day event</div><ul><li>3 to 4 TSG coaches</li><li>Skates for 24 at a time</li><li>Games, races and photo moments</li><li>Branded tees on request</li></ul><a class="btn btn-secondary" href="https://wa.me/18682766878?text=Hi%20TSG%2C%20I%27d%20like%20a%20quote%20for%20a%20Corporate%20%2F%20Community%20Day.%0A%0ACompany%20or%20group%3A%0ADate%3A%0ALocation%3A%0ANumber%20of%20people%3A" target="_blank" rel="noopener">Get a Quote</a></article></div>
+        <p class="pkg-note">A 50% deposit holds your date; the rest is paid on the day. Events outside Tobago include a travel quote.</p>
       </div>
     </section>
     <section class="lead-capture-band" aria-labelledby="homeEmailTitle">

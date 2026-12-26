@@ -192,6 +192,8 @@
     .event-item p{font-size:14px;color:var(--muted);line-height:1.6}
     .event-item .btn{margin-top:auto;width:100%;white-space:normal;text-align:center}
     .event-item p+.btn{margin-top:16px}
+    .event-flyer{display:block;margin-bottom:16px;border-radius:12px;overflow:hidden}.event-flyer img{margin:0;aspect-ratio:4/5;object-position:center;transition:transform .3s ease}.event-flyer:hover img{transform:scale(1.02)}
+    .event-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:12px;font-size:13px;font-weight:700}.event-links a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
     /* Keep class and event updates readable in phone and in-app browsers. */
     @media(max-width:767px){
       #events .updates{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -443,13 +445,14 @@
         const dateText = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Port_of_Spain', weekday: 'long', day: 'numeric', month: 'long' }).format(start);
         const ext = /^https?:/.test(ev.href || '') ? ' target="_blank" rel="noopener"' : '';
         return `<article class="event-item reveal is-visible">
-          <img src="${esc(ev.image)}" alt="${esc(ev.imageAlt)}" loading="lazy" decoding="async" width="540" height="675">
+          <a class="event-flyer" href="${esc(ev.flyer || ev.image)}" target="_blank" rel="noopener" aria-label="Open the full ${esc(ev.title)} flyer"><img src="${esc(ev.image)}" alt="${esc(ev.imageAlt)}" loading="lazy" decoding="async" width="720" height="900"></a>
           <div class="event-body">
             <div class="event-when"><span class="tag pink${badge === 'Today' || live ? ' live' : ''}">${badge}</span><span>${esc(dateText)} · ${esc(ev.timeLabel)}</span></div>
             <h3>${esc(ev.title)}</h3>
             <div class="event-facts"><span><b>Where:</b> ${esc(ev.place)}</span><span><b>Cost:</b> ${esc(ev.price)}</span></div>
             <p>${esc(ev.note)}</p>
             <a class="btn btn-pink" href="${esc(ev.href)}"${ext}>${esc(ev.ctaLabel)}</a>
+            <div class="event-links">${ev.post ? `<a href="${esc(ev.post)}" target="_blank" rel="noopener">See the post on Instagram</a>` : ''}<a href="${esc(ev.flyer || ev.image)}" download>Save the flyer</a></div>
           </div>
         </article>`;
       }).join('');

@@ -442,7 +442,19 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const tzDay = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Port_of_Spain' }).format(d);
     const now = new Date();
-    const activeEvents = (Array.isArray(window.TSG_EVENTS) ? window.TSG_EVENTS : [])
+    // Weekly events: work out the next date (T&T time, -04:00, no daylight saving).
+    const nextWeekly = ev => {
+      const w = ev.weekly; const tt = new Date(now.getTime() - 4 * 3600e3);
+      for (let i = 0; i < 8; i++) {
+        const d = new Date(Date.UTC(tt.getUTCFullYear(), tt.getUTCMonth(), tt.getUTCDate() + i));
+        if (d.getUTCDay() !== w.day) continue;
+        const ymd = d.toISOString().slice(0, 10);
+        const end = new Date(`${ymd}T${w.end}:00-04:00`);
+        if (end > now) return { ...ev, start: `${ymd}T${w.start}:00-04:00`, end: end.toISOString() };
+      }
+      return ev;
+    };
+    const activeEvents = (Array.isArray(window.TSG_EVENTS) ? window.TSG_EVENTS : []).map(ev => ev.weekly ? nextWeekly(ev) : ev)
       .filter(ev => new Date(ev.end) > now)
       .sort((a, b) => new Date(a.start) - new Date(b.start));
     const eventList = document.getElementById('eventList');
@@ -454,7 +466,7 @@
         const start = new Date(ev.start);
         const day = tzDay(start);
         const live = start <= now;
-        const badge = live ? 'Happening now' : day === today ? 'Today' : day === tomorrow ? 'Tomorrow' : 'Coming up';
+        const badge = live ? 'Happening now' : day === today ? 'Today' : day === tomorrow ? 'Tomorrow' : ev.weekly ? 'Every ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Port_of_Spain', weekday: 'long' }).format(start) : 'Coming up';
         const dateText = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Port_of_Spain', weekday: 'long', day: 'numeric', month: 'long' }).format(start);
         const ext = /^https?:/.test(ev.href || '') ? ' target="_blank" rel="noopener"' : '';
         return `<article class="event-item reveal is-visible">

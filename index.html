@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -205,6 +205,13 @@
     .pkg-badge{position:absolute;top:-12px;right:18px;padding:6px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .pkg-note{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
     @media(max-width:900px){.packages{grid-template-columns:1fr}}
+    .review-card .stars{font-size:18px;letter-spacing:4px}
+    .proof-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(240px,1.2fr);gap:14px;margin-top:14px;align-items:stretch}
+    .proof-stat,.proof-cta{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:center;gap:6px}
+    .proof-stat b{font:clamp(26px,2.6vw,36px)/1 var(--display);color:var(--gold);letter-spacing:.5px}.proof-stat span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .proof-cta{border-color:rgba(0,245,255,.32);background:linear-gradient(145deg,rgba(0,245,255,.1),rgba(255,255,255,.02));gap:12px}.proof-cta span{font-weight:700;color:#fff}.proof-cta .btn{width:100%;text-align:center}
+    @media(max-width:960px){.proof-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.proof-cta{grid-column:1/-1}}
+    @media(max-width:620px){.proof-strip{grid-template-columns:1fr}}
     /* Keep class and event updates readable in phone and in-app browsers. */
     @media(max-width:767px){
       #events .updates{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -322,11 +329,17 @@
     </section>
     <section id="testimonials">
       <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">Real stories</div><h2>PROOF FROM THE PEOPLE WHO ROLL WITH TSG.</h2><p>Some visitors need to feel the community before they book. Keep the proof close, honest and human.</p></div>
+        <div class="section-head reveal"><div class="kicker">Real stories</div><h2>PROOF FROM THE PEOPLE WHO ROLL WITH TSG.</h2><p>Real words from real skaters in the TSG community.</p></div>
         <div class="grid reviews">
-          <article class="review-card featured reveal"><div class="stars">*****</div><p>"I've been part of the Skate Guys community for a few months now and I've learnt so much - both on and off skates. This community is the best choice I could have made."</p><strong>Alaina Toussaint</strong></article>
-          <article class="review-card reveal"><div class="stars">*****</div><p>"I would recommend The Skate Guys because of the people you meet, the chance to try something new, and the sense of what this community is really all about."</p><strong>Dijenne Gomez</strong></article>
-          <article class="review-card reveal"><div class="stars">*****</div><p>"The Skate Guys have implemented something that can create a more safe and fun environment for both young and old to enjoy."</p><strong>Desta Watson</strong></article>
+          <article class="review-card featured reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"I've been part of the Skate Guys community for a few months now and I've learnt so much - both on and off skates. This community is the best choice I could have made."</p><strong>Alaina Toussaint</strong></article>
+          <article class="review-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"I would recommend The Skate Guys because of the people you meet, the chance to try something new, and the sense of what this community is really all about."</p><strong>Dijenne Gomez</strong></article>
+          <article class="review-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"The Skate Guys have implemented something that can create a more safe and fun environment for both young and old to enjoy."</p><strong>Desta Watson</strong></article>
+        </div>
+        <div class="proof-strip reveal">
+          <div class="proof-stat"><b>17K+</b><span>following on TikTok</span></div>
+          <div class="proof-stat"><b>4,900+</b><span>following on Instagram</span></div>
+          <div class="proof-stat"><b>Bethel Credit Union</b><span>Kids Christmas Party, Nov 2026</span></div>
+          <div class="proof-cta"><span>Took a class or came to an event?</span><a class="btn btn-primary" href="https://wa.me/18682766878?text=Hi%20TSG%2C%20here%27s%20my%20review%21%0A%0AName%3A%0AClass%20or%20event%20I%20came%20to%3A%0AWhat%20I%20learned%20%2F%20how%20it%20felt%3A%0A%0AOK%20to%20post%20this%20on%20the%20TSG%20website%3F%20%28Yes%20%2F%20No%29" target="_blank" rel="noopener">Leave a review</a></div>
         </div>
       </div>
     </section>
